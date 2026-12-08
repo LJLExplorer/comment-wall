@@ -1,0 +1,17 @@
+services:
+  comment-wall:
+    build: .
+    container_name: comment-wall
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      DB_PATH: /app/data/comment-wall.db
+      COOKIE_SECURE: 'false'
+      SEED_DEMO: 'true'
+      # 若通过反向代理/https 部署，填实际站点 origin，例如 https://wall.example.com
+      ALLOWED_ORIGIN: ''
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
